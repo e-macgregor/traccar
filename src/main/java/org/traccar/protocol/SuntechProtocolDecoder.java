@@ -407,7 +407,11 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
             }
             case "EMG" -> position.addAlarm(decodeEmergency(Integer.parseInt(values[index++])));
             case "EVT" -> position.set(Position.KEY_EVENT, Integer.parseInt(values[index++]));
-            case "ALT" -> position.addAlarm(decodeAlert(Integer.parseInt(values[index++])));
+            case "ALT" -> {
+                int alertId = Integer.parseInt(values[index++]);
+                position.set(Position.KEY_EVENT, alertId);
+                position.addAlarm(decodeAlert(alertId));
+            }
             case "UEX" -> index = decodeSerialData(position, values, index);
         }
 
@@ -601,6 +605,7 @@ public class SuntechProtocolDecoder extends BaseProtocolDecoder {
                 case "ALT" -> {
                     if (BitUtil.check(mask, 19)) {
                         int alertId = Integer.parseInt(values[index++]);
+                        position.set(Position.KEY_EVENT, alertId);
                         position.addAlarm(decodeAlert(alertId));
                     }
                     if (BitUtil.check(mask, 20)) {

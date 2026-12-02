@@ -34,7 +34,7 @@ public class SuntechProtocolDecoderTest extends ProtocolTest {
 
         verifyDecode(decoder, buffer(
                 "ALT;0950030205;3FFFFF;95;1.0.11;0;20221017;21:41:30;02F2F402;334;20;0F1D;45;+25.791061;-100.170745;0.00;0.00;18;1;00000101;00000000;42;2;"),
-                position().attribute(Position.KEY_ALARM, Position.ALARM_SOS));
+                position().attribute(Position.KEY_ALARM, Position.ALARM_SOS).attribute(Position.KEY_EVENT, 42));
 
         verifyDecode(decoder, buffer(
                 "ALT;0950030205;3FFFFF;95;1.0.11;0;20251001;19:34:41;02F2F402;334;20;5B11;28;+25.791061;-100.170745;0.00;0.00;17;1;00000000;00000000;134;1;1440,360,360,360;+23.0;0002;AABBCCDDEEFF"),
@@ -193,7 +193,7 @@ public class SuntechProtocolDecoderTest extends ProtocolTest {
 
         verifyDecode(decoder, buffer(
                 "ST300ALT;205174410;14;712;20110101;00:00:07;00000;+20.593923;-100.336716;000.000;000.00;0;0;0;16.57;000000;81;000000;4.0;0;0.00;0000;0000;0;0"),
-                position());
+                position().attribute(Position.KEY_EVENT, 81));
 
         verifyDecode(decoder, buffer(
                 "SA200ALV;317652"));
